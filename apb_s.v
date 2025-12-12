@@ -21,15 +21,15 @@ module apb_s #(
 	input penable;
 	output reg pready;
 	input [AW-1:0] paddr;
-	input [DW-1:0] pwdata;
-	output reg [DW-1:0] prdata;
+	input signed [DW-1:0] pwdata;
+	output reg signed [DW-1:0] prdata;
 
 	enum bit[3:0] {IDLE,ADDR,WAIT,DATA} state, nx_state;
 	//reg [DW-1:0] prdata;
 
 	reg [3:0] ready;
 
-	reg [DW-1:0] mem [0:2**AW-1];
+	reg signed [DW-1:0] mem [0:2**AW-1];
 	/*
 	sky130_sram_16byte_1r1w_wrapper 
 		#(.DATA_WIDTH(DW),

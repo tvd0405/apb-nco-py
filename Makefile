@@ -5,10 +5,13 @@ WAVES ?= 1
 export AWIDTH ?= 8
 export DWIDTH ?= 16
 WAIT ?= 1
+export F1 ?= 20
+export F2 ?= 40
+export F3 ?= 60
 COMPILE_ARGS += -D DW=$(DWIDTH)
 COMPILE_ARGS += -D AW=$(AWIDTH)
 COMPILE_ARGS += -D WS=$(WAIT)
-#COMPILE_ARGS += -g2005-sv
+COMPILE_ARGS += -g2005-sv
 
 ifeq ($(SIM), verilator)
     # Enable processing of #delay statements
