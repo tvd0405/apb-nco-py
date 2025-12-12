@@ -148,12 +148,12 @@ class TestDriver(uvm_driver):
             await self.bfm.apb_bfm(0,addr,data)
             addr = addr + 1
             self.seq_item_port.item_done()
-            
+        
 class TestMonitor(uvm_component):
     def build_phase(self):
         self.ap = uvm_analysis_port("ap", self)
 
-class TestScoreBoard(uvm_component):
+class TestScoreBoard(uvm_scoreboard):
     def build_phase(self):
         self.stim_fifo = uvm_tlm_analysis_fifo("stim_fifo", self)
         self.stim_get_port = uvm_get_port("stim_get_port", self)
@@ -163,7 +163,7 @@ class TestScoreBoard(uvm_component):
         self.receive_export = self.receive_fifo.analysis_export
         self.bfm = ConfigDB().get(None, "", "BFM")
         self.scalef = int(np.pow(2,int(os.environ.get('DWIDTH'))-3))-1
-        
+
     def connect_phase(self):
         self.stim_get_port.connect(self.stim_fifo.get_export)
         self.receive_get_port.connect(self.receive_fifo.get_export)
@@ -186,13 +186,13 @@ class TestScoreBoard(uvm_component):
             assert (sdata[1] == rdata[1]), "stim data NOT equal receive data"
             i = i + 1
         self.bfm.sine_plot(x,y)
-
+        
     def check_phase(self):
         if (not self.bfm.mode):
             self.do_compare()
         else:
-            self.do_plot() 
-
+            self.do_plot()
+        
 class TestEnv(uvm_env):
     def build_phase(self):
         self.clk_drv = Clock(cocotb.top.pclk, 5, "ns")
@@ -235,4 +235,4 @@ class plot(apb_test):
 
     def build_phase(self):
         uvm_factory().set_type_override_by_type(TestAllSeq, PlotAllSeq)
-        super().build_phase()
+        super().build_phase()       
