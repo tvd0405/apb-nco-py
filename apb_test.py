@@ -11,11 +11,24 @@ import matplotlib.pyplot as plt
 
 class TestBfm(metaclass=utility_classes.Singleton):
     def __init__(self, name):
-        self.samples = int(np.pow(2,int(os.environ.get('AWIDTH'))))
+        #self.samples = int(np.pow(2,int(os.environ.get('AWIDTH'))))
         self.Fs = int(np.pow(2,int(os.environ.get('AWIDTH'))))
         self.T = 1/self.Fs
         self.t = np.arange(0,1,self.T)
-        self.mode = 0
+
+    def sine_plot(self, x, y):
+        plt.plot(x, y)
+        # Adding labels and title
+        plt.xlabel('X-axis')
+        plt.ylabel('Y-axis')
+        plt.title('Time Base Plot')
+        # Display the graph
+        plt.show()
+        y_f = np.fft.fft(y)
+        x_f = np.linspace(0.0, 1.0 / (2.0 * self.T), self.Fs // 2)
+        plt.plot(x_f, 2.0 / self.Fs * np.abs(y_f[: self.Fs // 2]))
+        plt.title('FFT Plot')
+        plt.show()
         
     async def reset_gen(self,num_clk):
         cocotb.top.prst.value = 1
@@ -50,20 +63,6 @@ class TestBfm(metaclass=utility_classes.Singleton):
         cocotb.top.psel.value = 0
         cocotb.top.penable.value = 0
 
-    def sine_plot(self, x, y):
-        plt.plot(x, y)
-        # Adding labels and title
-        plt.xlabel('X-axis')
-        plt.ylabel('Y-axis')
-        plt.title('Time Base Plot')
-        # Display the graph
-        plt.show()
-        y_f = np.fft.fft(y)
-        x_f = np.linspace(0.0, 1.0 / (2.0 * self.T), self.Fs // 2)
-        plt.plot(x_f, 2.0 / self.Fs * np.abs(y_f[: self.Fs // 2]))
-        plt.title('FFT Plot')
-        plt.show()
-        
 class TestSeqItem(uvm_sequence_item):
     def __init__(self, name):
         super().__init__(name)
@@ -73,7 +72,6 @@ class TestSeqItem(uvm_sequence_item):
 class PlotSeqItem(uvm_sequence_item):
     def __init__(self, name, x):
         super().__init__(name)
-        self.maxi = int(np.pow(2,int(os.environ.get('DWIDTH'))))-1
         self.freq1 = int(os.environ.get('F1'))
         self.freq2 = int(os.environ.get('F2'))
         self.freq3 = int(os.environ.get('F3'))
@@ -98,7 +96,6 @@ class PlotSeq(uvm_sequence):
         
     async def body(self):
         self.bfm = ConfigDB().get(None, "", "BFM")
-        self.bfm.mode = 1
         for i in range(self.bfm.Fs):
             x = self.bfm.t[i]
             item = PlotSeqItem("item",x)
@@ -153,6 +150,31 @@ class TestMonitor(uvm_component):
     def build_phase(self):
         self.ap = uvm_analysis_port("ap", self)
 
+class TestCompare(uvm_component):
+    def do_check(self, sport, rport):
+        cocotb.log.info("TestCompare")
+        while (sport.can_get() or rport.can_get()):
+            sdata = sport.try_get()
+            rdata = rport.try_get()
+            assert (sdata[1] == rdata[1]), "stim data NOT equal receive data"      
+
+class TestPlot(uvm_component):        
+    def do_check(self, sport, rport):
+        cocotb.log.info("TestPlot")
+        bfm = ConfigDB().get(None, "", "BFM")
+        scalef = int(np.pow(2,int(os.environ.get('DWIDTH'))-3))-1
+        x = []
+        y = []
+        i = 0
+        while (sport.can_get() or rport.can_get()):
+            sdata = sport.try_get()
+            rdata = rport.try_get()
+            x.append(i)
+            y.append(rdata[1]/scalef)
+            assert (sdata[1] == rdata[1]), "stim data NOT equal receive data"
+            i = i + 1
+        bfm.sine_plot(x,y)
+    
 class TestScoreBoard(uvm_scoreboard):
     def build_phase(self):
         self.stim_fifo = uvm_tlm_analysis_fifo("stim_fifo", self)
@@ -161,37 +183,14 @@ class TestScoreBoard(uvm_scoreboard):
         self.receive_fifo = uvm_tlm_analysis_fifo("receive_fifo", self)
         self.receive_get_port = uvm_get_port("receive_get_port", self)
         self.receive_export = self.receive_fifo.analysis_export
-        self.bfm = ConfigDB().get(None, "", "BFM")
-        self.scalef = int(np.pow(2,int(os.environ.get('DWIDTH'))-3))-1
 
     def connect_phase(self):
         self.stim_get_port.connect(self.stim_fifo.get_export)
-        self.receive_get_port.connect(self.receive_fifo.get_export)
-        
-    def do_compare(self):
-        while (self.stim_get_port.can_get() or self.receive_get_port.can_get()):
-            sdata = self.stim_get_port.try_get()
-            rdata = self.receive_get_port.try_get()
-            assert (sdata[1] == rdata[1]), "stim data NOT equal receive data"      
+        self.receive_get_port.connect(self.receive_fifo.get_export)        
 
-    def do_plot(self):
-        x = []
-        y = []
-        i = 0
-        while (self.stim_get_port.can_get() or self.receive_get_port.can_get()):
-            sdata = self.stim_get_port.try_get()
-            rdata = self.receive_get_port.try_get()
-            x.append(i)
-            y.append(rdata[1]/self.scalef)
-            assert (sdata[1] == rdata[1]), "stim data NOT equal receive data"
-            i = i + 1
-        self.bfm.sine_plot(x,y)
-        
     def check_phase(self):
-        if (not self.bfm.mode):
-            self.do_compare()
-        else:
-            self.do_plot()
+        check_data = TestCompare.create()
+        check_data.do_check(self.stim_get_port, self.receive_get_port)
         
 class TestEnv(uvm_env):
     def build_phase(self):
@@ -235,4 +234,5 @@ class plot(apb_test):
 
     def build_phase(self):
         uvm_factory().set_type_override_by_type(TestAllSeq, PlotAllSeq)
+        uvm_factory().set_type_override_by_type(TestCompare, TestPlot)
         super().build_phase()       
