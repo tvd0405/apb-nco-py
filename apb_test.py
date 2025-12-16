@@ -79,10 +79,7 @@ class PlotSeqItem(uvm_sequence_item):
         self.data = int(self.scalef * (np.sin(2.0*x*np.pi*self.freq1) + np.sin(2.0*x*np.pi*self.freq2) + \
                     np.sin(2.0*x*np.pi*self.freq3)))
 
-class TestSeq(uvm_sequence):
-    def __init__(self, name):
-        super().__init__(name)
-        
+class TestSeq(uvm_sequence):       
     async def body(self):
         bfm = ConfigDB().get(None, "", "BFM")
         for i in range(bfm.Fs):
@@ -91,9 +88,6 @@ class TestSeq(uvm_sequence):
             await self.finish_item(item)
 
 class PlotSeq(uvm_sequence):
-    def __init__(self, name):
-        super().__init__(name)
-        
     async def body(self):
         bfm = ConfigDB().get(None, "", "BFM")
         for i in range(bfm.Fs):
@@ -101,12 +95,6 @@ class PlotSeq(uvm_sequence):
             item = PlotSeqItem("item",x)
             await self.start_item(item)
             await self.finish_item(item)
-
-class PlotAllSeq(uvm_sequence):
-    async def body(self):
-        seqr = ConfigDB().get(None, "", "SEQR")
-        test = PlotSeq("test")
-        await test.start(seqr)
 
 class MonSeq(uvm_sequence):
     async def body(self):
@@ -121,7 +109,7 @@ class MonSeq(uvm_sequence):
 class TestAllSeq(uvm_sequence):
     async def body(self):
         seqr = ConfigDB().get(None, "", "SEQR")
-        test = TestSeq("test")
+        test = TestSeq.create("test")
         await test.start(seqr)
 
 class MonAllSeq(uvm_sequence):
@@ -233,6 +221,6 @@ class plot(apb_test):
     """Plot"""
 
     def build_phase(self):
-        uvm_factory().set_type_override_by_type(TestAllSeq, PlotAllSeq)
+        uvm_factory().set_type_override_by_type(TestSeq, PlotSeq)
         uvm_factory().set_type_override_by_type(TestCompare, TestPlot)
         super().build_phase()       
