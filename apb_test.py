@@ -64,37 +64,44 @@ class TestBfm(metaclass=utility_classes.Singleton):
         cocotb.top.penable.value = 0
 
 class TestSeqItem(uvm_sequence_item):
-    def __init__(self, name):
-        super().__init__(name)
-        self.maxi = int(np.pow(2,int(os.environ.get('DWIDTH'))-1))-1
-        self.data = random.randint(-self.maxi,self.maxi)
+    data = 0
+    
+    def get_data(self, x):
+        maxi = int(np.pow(2,int(os.environ.get('DWIDTH'))-1))-1
+        data = random.randint(-maxi,maxi)
+        return data
 
-class PlotSeqItem(uvm_sequence_item):
-    def __init__(self, name, x):
-        super().__init__(name)
-        self.freq1 = int(os.environ.get('F1'))
-        self.freq2 = int(os.environ.get('F2'))
-        self.freq3 = int(os.environ.get('F3'))
-        self.scalef = int(np.pow(2,int(os.environ.get('DWIDTH'))-3))-1
-        self.data = int(self.scalef * (np.sin(2.0*x*np.pi*self.freq1) + np.sin(2.0*x*np.pi*self.freq2) + \
-                    np.sin(2.0*x*np.pi*self.freq3)))
+class PlotSeqItem(uvm_sequence_item):    
+    data = 0
+    
+    def get_data(self, i):
+        bfm = ConfigDB().get(None, "", "BFM")
+        x = bfm.t[i]
+        freq1 = int(os.environ.get('F1'))
+        freq2 = int(os.environ.get('F2'))
+        freq3 = int(os.environ.get('F3'))
+        scalef = int(np.pow(2,int(os.environ.get('DWIDTH'))-3))-1
+        data = int(scalef * (np.sin(2.0*x*np.pi*freq1) + np.sin(2.0*x*np.pi*freq2) + \
+                    np.sin(2.0*x*np.pi*freq3)))
+        return data
 
 class TestSeq(uvm_sequence):       
     async def body(self):
         bfm = ConfigDB().get(None, "", "BFM")
         for i in range(bfm.Fs):
-            item = TestSeqItem("item")
+            item = TestSeqItem.create("item")
+            item.data = item.get_data(i)
             await self.start_item(item)
             await self.finish_item(item)
 
-class PlotSeq(uvm_sequence):
-    async def body(self):
-        bfm = ConfigDB().get(None, "", "BFM")
-        for i in range(bfm.Fs):
-            x = bfm.t[i]
-            item = PlotSeqItem("item",x)
-            await self.start_item(item)
-            await self.finish_item(item)
+#class PlotSeq(uvm_sequence):
+#    async def body(self):
+#        bfm = ConfigDB().get(None, "", "BFM")
+#        for i in range(bfm.Fs):
+#            x = bfm.t[i]
+#            item = PlotSeqItem("item",x)
+#            await self.start_item(item)
+#            await self.finish_item(item)
 
 class MonSeq(uvm_sequence):
     async def body(self):
@@ -109,7 +116,7 @@ class MonSeq(uvm_sequence):
 class TestAllSeq(uvm_sequence):
     async def body(self):
         seqr = ConfigDB().get(None, "", "SEQR")
-        test = TestSeq.create("test")
+        test = TestSeq("test")
         await test.start(seqr)
 
 class MonAllSeq(uvm_sequence):
@@ -221,6 +228,6 @@ class plot(apb_test):
     """Plot"""
 
     def build_phase(self):
-        uvm_factory().set_type_override_by_type(TestSeq, PlotSeq)
+        uvm_factory().set_type_override_by_type(TestSeqItem, PlotSeqItem)
         uvm_factory().set_type_override_by_type(TestCompare, TestPlot)
         super().build_phase()       
