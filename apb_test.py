@@ -17,17 +17,31 @@ class TestBfm(metaclass=utility_classes.Singleton):
         self.t = np.arange(0,1,self.T)
 
     def sine_plot(self, x, y):
+        timeout = 2
         plt.plot(x, y)
         # Adding labels and title
         plt.xlabel('X-axis')
         plt.ylabel('Y-axis')
         plt.title('Time Base Plot')
         # Display the graph
+        # Get the current figure manager
+        manager = plt.get_current_fig_manager()
+        # Create a timer that will close the figure after `timeout` seconds
+        timer = manager.canvas.new_timer(interval=timeout * 1000)  # milliseconds
+        timer.add_callback(plt.close)
+        timer.start()
         plt.show()
+        
         y_f = np.fft.fft(y)
         x_f = np.linspace(0.0, 1.0 / (2.0 * self.T), self.Fs // 2)
         plt.plot(x_f, 2.0 / self.Fs * np.abs(y_f[: self.Fs // 2]))
         plt.title('FFT Plot')
+        # Get the current figure manager
+        manager = plt.get_current_fig_manager()
+        # Create a timer that will close the figure after `timeout` seconds
+        timer = manager.canvas.new_timer(interval=timeout * 1000)  # milliseconds
+        timer.add_callback(plt.close)
+        timer.start()
         plt.show()
         
     async def reset_gen(self,num_clk):
@@ -93,15 +107,6 @@ class TestSeq(uvm_sequence):
             item.data = item.get_data(i)
             await self.start_item(item)
             await self.finish_item(item)
-
-#class PlotSeq(uvm_sequence):
-#    async def body(self):
-#        bfm = ConfigDB().get(None, "", "BFM")
-#        for i in range(bfm.Fs):
-#            x = bfm.t[i]
-#            item = PlotSeqItem("item",x)
-#            await self.start_item(item)
-#            await self.finish_item(item)
 
 class MonSeq(uvm_sequence):
     async def body(self):
