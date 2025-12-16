@@ -84,7 +84,7 @@ class TestSeq(uvm_sequence):
         super().__init__(name)
         
     async def body(self):
-        bfm = TestBfm()
+        bfm = ConfigDB().get(None, "", "BFM")
         for i in range(bfm.Fs):
             item = TestSeqItem("item")
             await self.start_item(item)
@@ -95,9 +95,9 @@ class PlotSeq(uvm_sequence):
         super().__init__(name)
         
     async def body(self):
-        self.bfm = ConfigDB().get(None, "", "BFM")
-        for i in range(self.bfm.Fs):
-            x = self.bfm.t[i]
+        bfm = ConfigDB().get(None, "", "BFM")
+        for i in range(bfm.Fs):
+            x = bfm.t[i]
             item = PlotSeqItem("item",x)
             await self.start_item(item)
             await self.finish_item(item)
@@ -105,8 +105,8 @@ class PlotSeq(uvm_sequence):
 class PlotAllSeq(uvm_sequence):
     async def body(self):
         seqr = ConfigDB().get(None, "", "SEQR")
-        self.test = PlotSeq("test")
-        await self.test.start(seqr)
+        test = PlotSeq("test")
+        await test.start(seqr)
 
 class MonSeq(uvm_sequence):
     async def body(self):
@@ -121,28 +121,28 @@ class MonSeq(uvm_sequence):
 class TestAllSeq(uvm_sequence):
     async def body(self):
         seqr = ConfigDB().get(None, "", "SEQR")
-        self.test = TestSeq("test")
-        await self.test.start(seqr)
+        test = TestSeq("test")
+        await test.start(seqr)
 
 class MonAllSeq(uvm_sequence):
     async def body(self):
         seqr = ConfigDB().get(None, "", "SEQR")
-        self.mon = MonSeq("mon")
-        await self.mon.start(seqr)
+        mon = MonSeq("mon")
+        await mon.start(seqr)
                 
 class TestDriver(uvm_driver):
     def build_phase(self):
         self.ap = uvm_analysis_port("ap", self)
-        self.bfm = ConfigDB().get(None, "", "BFM")
         
     async def run_phase(self):
-        await self.bfm.reset_gen(5)
+        bfm = ConfigDB().get(None, "", "BFM")
+        await bfm.reset_gen(5)
         addr = 0;
         while True:
             item = await self.seq_item_port.get_next_item()
             data = item.data
             self.ap.write(data)
-            await self.bfm.apb_bfm(0,addr,data)
+            await bfm.apb_bfm(0,addr,data)
             addr = addr + 1
             self.seq_item_port.item_done()
         
