@@ -15,9 +15,10 @@ class TestBfm(metaclass=utility_classes.Singleton):
         self.Fs = int(np.pow(2,int(os.environ.get('AWIDTH'))))
         self.T = 1/self.Fs
         self.t = np.arange(0,1,self.T)
+        self.t4 = np.arange(0,self.Fs,1)
 
     def sine_plot(self, x, y):
-        timeout = 2
+        timeout = 5
         plt.plot(x, y)
         # Adding labels and title
         plt.xlabel('X-axis')
@@ -99,6 +100,21 @@ class PlotSeqItem(uvm_sequence_item):
                     np.sin(2.0*x*np.pi*freq3)))
         return data
 
+class PlotSeqItem2(uvm_sequence_item):    
+    data = 0
+    
+    def get_data(self, i):
+        bfm = ConfigDB().get(None, "", "BFM")
+        x = (bfm.t4[i]-(bfm.Fs/2))*4
+        freq1 = int(os.environ.get('F1'))
+        scalef = int(np.pow(2,int(os.environ.get('DWIDTH'))-3))-1
+        if x == 0:
+            tdata = 1.0
+        else:
+            tdata = np.sin(2.0*x*np.pi*bfm.T)/(2.0*x*np.pi*bfm.T)
+        data = int(scalef * tdata)
+        return data
+        
 class TestSeq(uvm_sequence):       
     async def body(self):
         bfm = ConfigDB().get(None, "", "BFM")
@@ -234,5 +250,14 @@ class plot(apb_test):
 
     def build_phase(self):
         uvm_factory().set_type_override_by_type(TestSeqItem, PlotSeqItem)
+        uvm_factory().set_type_override_by_type(TestCompare, TestPlot)
+        super().build_phase()       
+
+@pyuvm.test()
+class plot2(apb_test):
+    """Plot2"""
+
+    def build_phase(self):
+        uvm_factory().set_type_override_by_type(TestSeqItem, PlotSeqItem2)
         uvm_factory().set_type_override_by_type(TestCompare, TestPlot)
         super().build_phase()       
