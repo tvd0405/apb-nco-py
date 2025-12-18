@@ -16,6 +16,7 @@ class TestBfm(metaclass=utility_classes.Singleton):
         self.T = 1/self.Fs
         self.t = np.arange(0,1,self.T)
         self.t4 = np.arange(0,self.Fs,1)
+        self.scalef = 0
 
     def sine_plot(self, x, y):
         timeout = 5
@@ -96,6 +97,7 @@ class PlotSeqItem(uvm_sequence_item):
         freq2 = int(os.environ.get('F2'))
         freq3 = int(os.environ.get('F3'))
         scalef = int(np.pow(2,int(os.environ.get('DWIDTH'))-3))-1
+        bfm.scalef = scalef
         data = int(scalef * (np.sin(2.0*x*np.pi*freq1) + np.sin(2.0*x*np.pi*freq2) + \
                     np.sin(2.0*x*np.pi*freq3)))
         return data
@@ -107,7 +109,8 @@ class PlotSeqItem2(uvm_sequence_item):
         bfm = ConfigDB().get(None, "", "BFM")
         x = (bfm.t4[i]-(bfm.Fs/2))*4
         freq1 = int(os.environ.get('F1'))
-        scalef = int(np.pow(2,int(os.environ.get('DWIDTH'))-3))-1
+        scalef = int(np.pow(2,int(os.environ.get('DWIDTH'))-1))-1
+        bfm.scalef = scalef
         if x == 0:
             tdata = 1.0
         else:
@@ -186,7 +189,7 @@ class TestPlot(uvm_component):
             sdata = sport.try_get()
             rdata = rport.try_get()
             x.append(i)
-            y.append(rdata[1]/scalef)
+            y.append(rdata[1]/bfm.scalef)
             assert (sdata[1] == rdata[1]), "stim data NOT equal receive data"
             i = i + 1
         bfm.sine_plot(x,y)
