@@ -11,6 +11,7 @@ export F3 ?= 60
 COMPILE_ARGS += -D DW=$(DWIDTH)
 COMPILE_ARGS += -D AW=$(AWIDTH)
 COMPILE_ARGS += -D WS=$(WAIT)
+COMPILE_ARGS += -D SIMULATION=1
 COMPILE_ARGS += -g2005-sv
 
 ifeq ($(SIM), verilator)
@@ -18,6 +19,7 @@ ifeq ($(SIM), verilator)
     COMPILE_ARGS += --timing
 endif
 
+VERILOG_SOURCES += $(PWD)/DFFRAM.v
 VERILOG_SOURCES += $(PWD)/apb_s.v
 # use VHDL_SOURCES for VHDL files
 

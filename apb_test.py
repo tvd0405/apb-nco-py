@@ -1,13 +1,13 @@
 import cocotb
 import random, os
-from cocotb.triggers import RisingEdge, Timer
+from cocotb.triggers import RisingEdge, FallingEdge, Timer
 from cocotb.clock import Clock
 import pyuvm
 from pyuvm import *
 import numpy as np
 import matplotlib.pyplot as plt
 
-#os.environ['COCOTB_RESOLVE_X'] = 'zeros'
+os.environ['COCOTB_RESOLVE_X'] = 'zeros'
 
 class TestBfm(metaclass=utility_classes.Singleton):
     def __init__(self, name):
@@ -72,7 +72,8 @@ class TestBfm(metaclass=utility_classes.Singleton):
         cocotb.top.penable.value = 1
         await RisingEdge(cocotb.top.pclk)
         while ( not cocotb.top.pready.value):
-            await RisingEdge(cocotb.top.pclk)
+            await FallingEdge(cocotb.top.pclk)
+        await FallingEdge(cocotb.top.pclk)
         temp = cocotb.top.prdata.value
         self.rdata = temp.to_signed()
         
@@ -175,6 +176,7 @@ class TestCompare(uvm_component):
         while (sport.can_get() or rport.can_get()):
             sdata = sport.try_get()
             rdata = rport.try_get()
+            #cocotb.log.info("sdata = %d; rdara = %d", sdata[1], rdata[1])
             assert (sdata[1] == rdata[1]), "stim data NOT equal receive data"      
 
 class TestPlot(uvm_component):        

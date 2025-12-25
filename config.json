@@ -1,0 +1,67 @@
+{ 
+    "DESIGN_NAME": "apb_s",
+    "VERILOG_FILES": ["dir::DFFRAM.v", "dir::apb_s.v"],
+    "CLOCK_PORT": "pclk",
+    "CLOCK_PERIOD": 10,
+    "VERILOG_DEFINES": ["AW=8", "DW=16", "WS=1"],
+    "GRT_ANTENNA_ITERS": 10,
+    "GRT_ANTENNA_MARGIN": 15,
+    "RUN_HEURISTIC_DIODE_INSERTION": true,
+    "MAX_TRANSITION_CONSTRAINT": 1.5,
+	"MAX_FANOUT_CONSTRAINT": 10,
+	"PNR_SDC_FILE": "dir::pnr.sdc",
+	"SIGNOFF_SDC_FILE": "dir::signoff.sdc",
+    "FP_SIZING": "absolute",
+    "//RUN_CTS": false,
+    "STA_CORNERS": ["max_ss_100C_1v60"],
+    "RUN_POST_GRT_DESIGN_REPAIR": true,
+    "RUN_MAGIC_DRC": false,
+    "//RUN_KLAYOUT_DRC": false,
+    "DIE_AREA": [0, 0, 650, 1150],
+    "MACROS": {
+        "DFFRAM": {
+            "instances": {
+                "ram_i00": {
+                    "location": [
+                        50,
+                        50
+                    ],
+                    "orientation": "N"
+                },
+                "ram_i01": {
+                    "location": [
+                        350,
+                        50
+                    ],
+                    "orientation": "N"
+                },
+                "ram_i02": {
+                    "location": [
+                        50,
+                        600
+                    ],
+                    "orientation": "N"
+                },
+                "ram_i03": {
+                    "location": [
+                        350,
+                        600
+                    ],
+                    "orientation": "N"
+                }
+            },
+            "gds": [
+                "dir::DFFRAM/gds/DFFRAM.gds"
+            ],
+            "lef": [
+                "dir::DFFRAM/lef/DFFRAM.lef"
+            ],
+            "lib": {
+                "*": "dir::DFFRAM/lib/max_ss_100C_1v60/DFFRAM__max_ss_100C_1v60.lib"
+            }
+        }
+    },
+    "//VDD_NETS": "vccd1",
+    "//GND_NETS": "vssd1",
+    "//PDN_MACRO_CONNECTIONS": ["ram_.* vccd1 vssd1 vccd1 vssd1"]
+}
