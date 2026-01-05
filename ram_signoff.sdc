@@ -10,7 +10,6 @@ set_clock_transition 0.1500 [get_clocks {pclk}]
 set_clock_uncertainty 0.1500 pclk
 set_propagated_clock [get_clocks {pclk}]
 set_input_delay 2.0 -clock [get_clocks {pclk}] -add_delay [get_ports {paddr[*]}]
-set_input_delay 2.0 -clock [get_clocks {pclk}] -add_delay [get_ports {prst}]
 set_input_delay 2.0 -clock [get_clocks {pclk}] -add_delay [get_ports {cs}]
 set_input_delay 2.0 -clock [get_clocks {pclk}] -add_delay [get_ports {pwdata[*]}]
 set_input_delay 2.0 -clock [get_clocks {pclk}] -add_delay [get_ports {pwrite}]

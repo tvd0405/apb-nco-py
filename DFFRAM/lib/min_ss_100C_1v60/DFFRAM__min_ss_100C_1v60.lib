@@ -52,7 +52,7 @@ library (DFFRAM) {
   }
 
   cell ("DFFRAM") {
-    area : 84081.969 
+    area : 84038.180 
     is_macro_cell : true;
     pin("cs") {
       direction : input;
@@ -61,65 +61,65 @@ library (DFFRAM) {
         related_pin : "pclk";
         timing_type : hold_falling;
 	rise_constraint(scalar) {
-          values("1.41276");
+          values("1.42896");
 	}
 	fall_constraint(scalar) {
-          values("1.42075");
+          values("1.43580");
 	}
       }
       timing() {
         related_pin : "pclk";
         timing_type : setup_falling;
 	rise_constraint(scalar) {
-          values("-1.35074");
+          values("-1.36707");
 	}
 	fall_constraint(scalar) {
-          values("-1.23436");
+          values("-1.24956");
 	}
       }
     }
     pin("pclk") {
       direction : input;
       clock : true;
-      capacitance : 0.0583;
+      capacitance : 0.0615;
       timing() {
         timing_sense : positive_unate;
         timing_type : min_clock_tree_path;
 	cell_rise(scalar) {
-          values("1.77205");
+          values("1.79169");
 	}
 	cell_fall(scalar) {
-          values("1.48120");
+          values("1.49234");
 	}
       }
       timing() {
         timing_sense : negative_unate;
         timing_type : min_clock_tree_path;
 	cell_rise(scalar) {
-          values("1.51317");
+          values("1.52019");
 	}
 	cell_fall(scalar) {
-          values("1.78113");
+          values("1.79539");
 	}
       }
       timing() {
         timing_sense : positive_unate;
         timing_type : max_clock_tree_path;
 	cell_rise(scalar) {
-          values("1.86244");
+          values("1.88321");
 	}
 	cell_fall(scalar) {
-          values("1.54610");
+          values("1.55753");
 	}
       }
       timing() {
         timing_sense : negative_unate;
         timing_type : max_clock_tree_path;
 	cell_rise(scalar) {
-          values("1.69941");
+          values("1.71013");
 	}
 	cell_fall(scalar) {
-          values("2.02892");
+          values("2.04741");
 	}
       }
     }
@@ -134,20 +134,20 @@ library (DFFRAM) {
         related_pin : "pclk";
         timing_type : hold_falling;
 	rise_constraint(scalar) {
-          values("1.42238");
+          values("1.43374");
 	}
 	fall_constraint(scalar) {
-          values("1.42629");
+          values("1.43764");
 	}
       }
       timing() {
         related_pin : "pclk";
         timing_type : setup_falling;
 	rise_constraint(scalar) {
-          values("-1.36079");
+          values("-1.37215");
 	}
 	fall_constraint(scalar) {
-          values("-1.24037");
+          values("-1.25173");
 	}
       }
     }
@@ -162,40 +162,40 @@ library (DFFRAM) {
         related_pin : "pclk";
         timing_type : hold_rising;
 	rise_constraint(scalar) {
-          values("-0.65891");
+          values("-0.61680");
 	}
 	fall_constraint(scalar) {
-          values("-0.38417");
+          values("-0.37249");
 	}
       }
       timing() {
         related_pin : "pclk";
         timing_type : setup_rising;
 	rise_constraint(scalar) {
-          values("5.10524");
+          values("5.14121");
 	}
 	fall_constraint(scalar) {
-          values("5.72697");
+          values("5.67136");
 	}
       }
       timing() {
         related_pin : "pclk";
         timing_type : hold_falling;
 	rise_constraint(scalar) {
-          values("-0.12274");
+          values("-0.09960");
 	}
 	fall_constraint(scalar) {
-          values("0.11878");
+          values("0.13621");
 	}
       }
       timing() {
         related_pin : "pclk";
         timing_type : setup_falling;
 	rise_constraint(scalar) {
-          values("0.18577");
+          values("0.16256");
 	}
 	fall_constraint(scalar) {
-          values("0.06610");
+          values("0.04862");
 	}
       }
     }
@@ -206,40 +206,40 @@ library (DFFRAM) {
         related_pin : "pclk";
         timing_type : hold_rising;
 	rise_constraint(scalar) {
-          values("-0.33133");
+          values("-0.32737");
 	}
 	fall_constraint(scalar) {
-          values("-0.85343");
+          values("-0.84373");
 	}
       }
       timing() {
         related_pin : "pclk";
         timing_type : setup_rising;
 	rise_constraint(scalar) {
-          values("5.25679");
+          values("5.11726");
 	}
 	fall_constraint(scalar) {
-          values("5.64018");
+          values("5.60371");
 	}
       }
       timing() {
         related_pin : "pclk";
         timing_type : hold_falling;
 	rise_constraint(scalar) {
-          values("-0.09049");
+          values("-0.07991");
 	}
 	fall_constraint(scalar) {
-          values("0.17134");
+          values("0.18170");
 	}
       }
       timing() {
         related_pin : "pclk";
         timing_type : setup_falling;
 	rise_constraint(scalar) {
-          values("0.15385");
+          values("0.14313");
 	}
 	fall_constraint(scalar) {
-          values("0.01389");
+          values("0.00340");
 	}
       }
     }
@@ -250,172 +250,172 @@ library (DFFRAM) {
         related_pin : "pclk";
         timing_type : hold_rising;
 	rise_constraint(scalar) {
-          values("-0.60784");
+          values("-0.60899");
 	}
 	fall_constraint(scalar) {
-          values("-0.58223");
+          values("-0.58390");
 	}
       }
       timing() {
         related_pin : "pclk";
         timing_type : setup_rising;
 	rise_constraint(scalar) {
-          values("5.76964");
+          values("5.69860");
 	}
 	fall_constraint(scalar) {
-          values("5.03062");
+          values("4.98703");
 	}
       }
       timing() {
         related_pin : "pclk";
         timing_type : hold_falling;
 	rise_constraint(scalar) {
-          values("1.03022");
+          values("1.04200");
 	}
 	fall_constraint(scalar) {
-          values("1.08303");
+          values("1.09342");
 	}
       }
       timing() {
         related_pin : "pclk";
         timing_type : setup_falling;
 	rise_constraint(scalar) {
-          values("-0.96606");
+          values("-0.97797");
 	}
 	fall_constraint(scalar) {
-          values("-0.89611");
+          values("-0.90663");
 	}
       }
     }
     pin("paddr[2]") {
       direction : input;
-      capacitance : 0.0039;
+      capacitance : 0.0038;
       timing() {
         related_pin : "pclk";
         timing_type : hold_rising;
 	rise_constraint(scalar) {
-          values("-0.65812");
+          values("-0.63268");
 	}
 	fall_constraint(scalar) {
-          values("-0.61152");
+          values("-0.59663");
 	}
       }
       timing() {
         related_pin : "pclk";
         timing_type : setup_rising;
 	rise_constraint(scalar) {
-          values("5.75021");
+          values("5.75192");
 	}
 	fall_constraint(scalar) {
-          values("5.46856");
+          values("5.44328");
 	}
       }
       timing() {
         related_pin : "pclk";
         timing_type : hold_falling;
 	rise_constraint(scalar) {
-          values("0.98470");
+          values("1.01487");
 	}
 	fall_constraint(scalar) {
-          values("1.05436");
+          values("1.07653");
 	}
       }
       timing() {
         related_pin : "pclk";
         timing_type : setup_falling;
 	rise_constraint(scalar) {
-          values("-0.91931");
+          values("-0.95006");
 	}
 	fall_constraint(scalar) {
-          values("-0.86620");
+          values("-0.88895");
 	}
       }
     }
     pin("paddr[1]") {
       direction : input;
-      capacitance : 0.0033;
+      capacitance : 0.0034;
       timing() {
         related_pin : "pclk";
         timing_type : hold_rising;
 	rise_constraint(scalar) {
-          values("-0.72751");
+          values("-0.66596");
 	}
 	fall_constraint(scalar) {
-          values("-1.31886");
+          values("-1.27013");
 	}
       }
       timing() {
         related_pin : "pclk";
         timing_type : setup_rising;
 	rise_constraint(scalar) {
-          values("5.28770");
+          values("5.25212");
 	}
 	fall_constraint(scalar) {
-          values("5.01328");
+          values("4.96019");
 	}
       }
       timing() {
         related_pin : "pclk";
         timing_type : hold_falling;
 	rise_constraint(scalar) {
-          values("0.47635");
+          values("0.51702");
 	}
 	fall_constraint(scalar) {
-          values("0.56263");
+          values("0.59499");
 	}
       }
       timing() {
         related_pin : "pclk";
         timing_type : setup_falling;
 	rise_constraint(scalar) {
-          values("-0.41403");
+          values("-0.45497");
 	}
 	fall_constraint(scalar) {
-          values("-0.37540");
+          values("-0.40815");
 	}
       }
     }
     pin("paddr[0]") {
       direction : input;
-      capacitance : 0.0036;
+      capacitance : 0.0037;
       timing() {
         related_pin : "pclk";
         timing_type : hold_rising;
 	rise_constraint(scalar) {
-          values("-0.74163");
+          values("-0.70023");
 	}
 	fall_constraint(scalar) {
-          values("-1.33303");
+          values("-1.29452");
 	}
       }
       timing() {
         related_pin : "pclk";
         timing_type : setup_rising;
 	rise_constraint(scalar) {
-          values("5.28583");
+          values("5.26916");
 	}
 	fall_constraint(scalar) {
-          values("4.96372");
+          values("4.97586");
 	}
       }
       timing() {
         related_pin : "pclk";
         timing_type : hold_falling;
 	rise_constraint(scalar) {
-          values("0.47104");
+          values("0.49307");
 	}
 	fall_constraint(scalar) {
-          values("0.55461");
+          values("0.57565");
 	}
       }
       timing() {
         related_pin : "pclk";
         timing_type : setup_falling;
 	rise_constraint(scalar) {
-          values("-0.40813");
+          values("-0.43048");
 	}
 	fall_constraint(scalar) {
-          values("-0.36662");
+          values("-0.38811");
 	}
       }
     }
@@ -432,19 +432,19 @@ library (DFFRAM) {
         timing_type : rising_edge;
 	cell_rise(template_1) {
           index_1("0.00050,  0.00166,  0.00551,  0.01830,  0.06076,  0.20175,  0.66987");
-          values("3.11425,3.12447,3.15124,3.22351,3.44900,4.18937,6.65360");
+          values("3.13764,3.14786,3.17463,3.24691,3.47239,4.21274,6.67712");
 	}
 	rise_transition(template_1) {
           index_1("0.00050,  0.00166,  0.00551,  0.01830,  0.06076,  0.20175,  0.66987");
-          values("0.03071,0.03951,0.06677,0.15762,0.47296,1.52766,5.00204");
+          values("0.03070,0.03950,0.06677,0.15762,0.47296,1.52766,5.00202");
 	}
 	cell_fall(template_1) {
           index_1("0.00050,  0.00166,  0.00551,  0.01830,  0.06076,  0.20175,  0.66987");
-          values("3.18600,3.19591,3.21996,3.27361,3.40957,3.83100,5.22438");
+          values("3.20957,3.21948,3.24353,3.29718,3.43314,3.85456,5.24794");
 	}
 	fall_transition(template_1) {
           index_1("0.00050,  0.00166,  0.00551,  0.01830,  0.06076,  0.20175,  0.66987");
-          values("0.03263,0.03939,0.05710,0.10709,0.27046,0.84136,2.74512");
+          values("0.03263,0.03939,0.05710,0.10708,0.27046,0.84136,2.74510");
 	}
       }
     }
@@ -456,7 +456,7 @@ library (DFFRAM) {
         timing_type : rising_edge;
 	cell_rise(template_1) {
           index_1("0.00050,  0.00166,  0.00551,  0.01830,  0.06076,  0.20175,  0.66987");
-          values("2.97019,2.98043,3.00720,3.07948,3.30492,4.04504,6.51134");
+          values("2.99097,3.00121,3.02798,3.10027,3.32570,4.06582,6.53214");
 	}
 	rise_transition(template_1) {
           index_1("0.00050,  0.00166,  0.00551,  0.01830,  0.06076,  0.20175,  0.66987");
@@ -464,7 +464,7 @@ library (DFFRAM) {
 	}
 	cell_fall(template_1) {
           index_1("0.00050,  0.00166,  0.00551,  0.01830,  0.06076,  0.20175,  0.66987");
-          values("3.04598,3.05589,3.07994,3.13357,3.26952,3.69091,5.08416");
+          values("3.06677,3.07668,3.10073,3.15436,3.29031,3.71170,5.10495");
 	}
 	fall_transition(template_1) {
           index_1("0.00050,  0.00166,  0.00551,  0.01830,  0.06076,  0.20175,  0.66987");
@@ -480,19 +480,19 @@ library (DFFRAM) {
         timing_type : rising_edge;
 	cell_rise(template_1) {
           index_1("0.00050,  0.00166,  0.00551,  0.01830,  0.06076,  0.20175,  0.66987");
-          values("3.11078,3.12100,3.14777,3.22005,3.44553,4.18585,6.65044");
+          values("3.13619,3.14641,3.17318,3.24545,3.47093,4.21127,6.67578");
 	}
 	rise_transition(template_1) {
           index_1("0.00050,  0.00166,  0.00551,  0.01830,  0.06076,  0.20175,  0.66987");
-          values("0.03069,0.03950,0.06676,0.15762,0.47295,1.52765,5.00199");
+          values("0.03070,0.03950,0.06676,0.15762,0.47295,1.52765,5.00200");
 	}
 	cell_fall(template_1) {
           index_1("0.00050,  0.00166,  0.00551,  0.01830,  0.06076,  0.20175,  0.66987");
-          values("3.18318,3.19309,3.21714,3.27079,3.40675,3.82817,5.22153");
+          values("3.20840,3.21831,3.24236,3.29601,3.43197,3.85339,5.24676");
 	}
 	fall_transition(template_1) {
           index_1("0.00050,  0.00166,  0.00551,  0.01830,  0.06076,  0.20175,  0.66987");
-          values("0.03263,0.03939,0.05710,0.10708,0.27046,0.84136,2.74508");
+          values("0.03263,0.03939,0.05710,0.10708,0.27046,0.84136,2.74509");
 	}
       }
     }
@@ -504,15 +504,15 @@ library (DFFRAM) {
         timing_type : rising_edge;
 	cell_rise(template_1) {
           index_1("0.00050,  0.00166,  0.00551,  0.01830,  0.06076,  0.20175,  0.66987");
-          values("3.07137,3.08162,3.10839,3.18068,3.40610,4.14617,6.61287");
+          values("3.09154,3.10179,3.12856,3.20084,3.42626,4.16634,6.63304");
 	}
 	rise_transition(template_1) {
           index_1("0.00050,  0.00166,  0.00551,  0.01830,  0.06076,  0.20175,  0.66987");
-          values("0.03063,0.03942,0.06673,0.15761,0.47292,1.52759,5.00170");
+          values("0.03063,0.03942,0.06672,0.15761,0.47292,1.52759,5.00170");
 	}
 	cell_fall(template_1) {
           index_1("0.00050,  0.00166,  0.00551,  0.01830,  0.06076,  0.20175,  0.66987");
-          values("3.14714,3.15705,3.18110,3.23473,3.37068,3.79206,5.18529");
+          values("3.16730,3.17721,3.20127,3.25490,3.39084,3.81222,5.20545");
 	}
 	fall_transition(template_1) {
           index_1("0.00050,  0.00166,  0.00551,  0.01830,  0.06076,  0.20175,  0.66987");
@@ -528,19 +528,19 @@ library (DFFRAM) {
         timing_type : rising_edge;
 	cell_rise(template_1) {
           index_1("0.00050,  0.00166,  0.00551,  0.01830,  0.06076,  0.20175,  0.66987");
-          values("3.01751,3.02775,3.05452,3.12680,3.35225,4.09246,6.55800");
+          values("3.03747,3.04770,3.07447,3.14675,3.37220,4.11240,6.57803");
 	}
 	rise_transition(template_1) {
           index_1("0.00050,  0.00166,  0.00551,  0.01830,  0.06076,  0.20175,  0.66987");
-          values("0.03067,0.03946,0.06675,0.15761,0.47294,1.52762,5.00186");
+          values("0.03066,0.03946,0.06674,0.15761,0.47293,1.52762,5.00185");
 	}
 	cell_fall(template_1) {
           index_1("0.00050,  0.00166,  0.00551,  0.01830,  0.06076,  0.20175,  0.66987");
-          values("3.09141,3.10132,3.12537,3.17901,3.31497,3.73637,5.12967");
+          values("3.11142,3.12132,3.14538,3.19902,3.33497,3.75637,5.14966");
 	}
 	fall_transition(template_1) {
           index_1("0.00050,  0.00166,  0.00551,  0.01830,  0.06076,  0.20175,  0.66987");
-          values("0.03262,0.03940,0.05710,0.10708,0.27045,0.84135,2.74498");
+          values("0.03262,0.03940,0.05710,0.10708,0.27045,0.84135,2.74497");
 	}
       }
     }
@@ -552,7 +552,7 @@ library (DFFRAM) {
         timing_type : rising_edge;
 	cell_rise(template_1) {
           index_1("0.00050,  0.00166,  0.00551,  0.01830,  0.06076,  0.20175,  0.66987");
-          values("3.07159,3.08184,3.10861,3.18089,3.40631,4.14638,6.61310");
+          values("3.09183,3.10208,3.12885,3.20113,3.42655,4.16663,6.63335");
 	}
 	rise_transition(template_1) {
           index_1("0.00050,  0.00166,  0.00551,  0.01830,  0.06076,  0.20175,  0.66987");
@@ -560,7 +560,7 @@ library (DFFRAM) {
 	}
 	cell_fall(template_1) {
           index_1("0.00050,  0.00166,  0.00551,  0.01830,  0.06076,  0.20175,  0.66987");
-          values("3.14726,3.15716,3.18122,3.23485,3.37080,3.79218,5.18540");
+          values("3.16749,3.17739,3.20145,3.25508,3.39103,3.81241,5.20563");
 	}
 	fall_transition(template_1) {
           index_1("0.00050,  0.00166,  0.00551,  0.01830,  0.06076,  0.20175,  0.66987");
@@ -576,19 +576,19 @@ library (DFFRAM) {
         timing_type : rising_edge;
 	cell_rise(template_1) {
           index_1("0.00050,  0.00166,  0.00551,  0.01830,  0.06076,  0.20175,  0.66987");
-          values("3.02320,3.03343,3.06020,3.13248,3.35795,4.09823,6.56318");
+          values("3.03126,3.04151,3.06828,3.14056,3.36599,4.10611,6.57246");
 	}
 	rise_transition(template_1) {
           index_1("0.00050,  0.00166,  0.00551,  0.01830,  0.06076,  0.20175,  0.66987");
-          values("0.03068,0.03948,0.06676,0.15762,0.47295,1.52764,5.00194");
+          values("0.03064,0.03943,0.06673,0.15761,0.47292,1.52760,5.00175");
 	}
 	cell_fall(template_1) {
           index_1("0.00050,  0.00166,  0.00551,  0.01830,  0.06076,  0.20175,  0.66987");
-          values("3.09617,3.10608,3.13013,3.18377,3.31973,3.74114,5.13448");
+          values("3.10660,3.11651,3.14056,3.19420,3.33015,3.75153,5.14478");
 	}
 	fall_transition(template_1) {
           index_1("0.00050,  0.00166,  0.00551,  0.01830,  0.06076,  0.20175,  0.66987");
-          values("0.03263,0.03940,0.05710,0.10708,0.27046,0.84136,2.74504");
+          values("0.03262,0.03940,0.05710,0.10707,0.27044,0.84134,2.74490");
 	}
       }
     }
@@ -600,15 +600,15 @@ library (DFFRAM) {
         timing_type : rising_edge;
 	cell_rise(template_1) {
           index_1("0.00050,  0.00166,  0.00551,  0.01830,  0.06076,  0.20175,  0.66987");
-          values("3.03779,3.04799,3.07476,3.14703,3.37255,4.11304,6.57626");
+          values("3.05843,3.06863,3.09540,3.16767,3.39319,4.13367,6.59694");
 	}
 	rise_transition(template_1) {
           index_1("0.00050,  0.00166,  0.00551,  0.01830,  0.06076,  0.20175,  0.66987");
-          values("0.03074,0.03955,0.06679,0.15762,0.47298,1.52769,5.00217");
+          values("0.03074,0.03954,0.06678,0.15762,0.47297,1.52769,5.00217");
 	}
 	cell_fall(template_1) {
           index_1("0.00050,  0.00166,  0.00551,  0.01830,  0.06076,  0.20175,  0.66987");
-          values("3.10740,3.11732,3.14136,3.19502,3.33098,3.75243,5.14588");
+          values("3.12808,3.13799,3.16203,3.21570,3.35166,3.77310,5.16655");
 	}
 	fall_transition(template_1) {
           index_1("0.00050,  0.00166,  0.00551,  0.01830,  0.06076,  0.20175,  0.66987");
@@ -624,39 +624,39 @@ library (DFFRAM) {
         timing_type : rising_edge;
 	cell_rise(template_1) {
           index_1("0.00050,  0.00166,  0.00551,  0.01830,  0.06076,  0.20175,  0.66987");
-          values("3.07347,3.08372,3.11049,3.18277,3.40820,4.14829,6.61485");
+          values("3.09450,3.10475,3.13152,3.20380,3.42923,4.16933,6.63580");
 	}
 	rise_transition(template_1) {
           index_1("0.00050,  0.00166,  0.00551,  0.01830,  0.06076,  0.20175,  0.66987");
-          values("0.03063,0.03942,0.06673,0.15761,0.47292,1.52759,5.00172");
+          values("0.03064,0.03943,0.06673,0.15761,0.47292,1.52760,5.00173");
 	}
 	cell_fall(template_1) {
           index_1("0.00050,  0.00166,  0.00551,  0.01830,  0.06076,  0.20175,  0.66987");
-          values("3.14918,3.15909,3.18314,3.23677,3.37272,3.79411,5.18734");
+          values("3.17005,3.17995,3.20401,3.25764,3.39359,3.81498,5.20821");
 	}
 	fall_transition(template_1) {
           index_1("0.00050,  0.00166,  0.00551,  0.01830,  0.06076,  0.20175,  0.66987");
-          values("0.03262,0.03940,0.05710,0.10707,0.27044,0.84134,2.74488");
+          values("0.03262,0.03940,0.05710,0.10707,0.27044,0.84134,2.74489");
 	}
       }
     }
     pin("prdata[6]") {
       direction : output;
-      capacitance : 0.0009;
+      capacitance : 0.0008;
       timing() {
         related_pin : "pclk";
         timing_type : rising_edge;
 	cell_rise(template_1) {
           index_1("0.00050,  0.00166,  0.00551,  0.01830,  0.06076,  0.20175,  0.66987");
-          values("3.00985,3.02009,3.04686,3.11914,3.34457,4.08469,6.55103");
+          values("3.03065,3.04089,3.06766,3.13995,3.36538,4.10549,6.57186");
 	}
 	rise_transition(template_1) {
           index_1("0.00050,  0.00166,  0.00551,  0.01830,  0.06076,  0.20175,  0.66987");
-          values("0.03064,0.03943,0.06673,0.15761,0.47292,1.52760,5.00175");
+          values("0.03064,0.03943,0.06673,0.15761,0.47292,1.52760,5.00174");
 	}
 	cell_fall(template_1) {
           index_1("0.00050,  0.00166,  0.00551,  0.01830,  0.06076,  0.20175,  0.66987");
-          values("3.08495,3.09486,3.11892,3.17255,3.30850,3.72989,5.12313");
+          values("3.10579,3.11569,3.13975,3.19338,3.32933,3.75072,5.14396");
 	}
 	fall_transition(template_1) {
           index_1("0.00050,  0.00166,  0.00551,  0.01830,  0.06076,  0.20175,  0.66987");
@@ -672,7 +672,7 @@ library (DFFRAM) {
         timing_type : rising_edge;
 	cell_rise(template_1) {
           index_1("0.00050,  0.00166,  0.00551,  0.01830,  0.06076,  0.20175,  0.66987");
-          values("2.97268,2.98293,3.00970,3.08198,3.30742,4.04757,6.51359");
+          values("2.99344,3.00368,3.03045,3.10273,3.32817,4.06832,6.53436");
 	}
 	rise_transition(template_1) {
           index_1("0.00050,  0.00166,  0.00551,  0.01830,  0.06076,  0.20175,  0.66987");
@@ -680,7 +680,7 @@ library (DFFRAM) {
 	}
 	cell_fall(template_1) {
           index_1("0.00050,  0.00166,  0.00551,  0.01830,  0.06076,  0.20175,  0.66987");
-          values("3.04791,3.05782,3.08187,3.13550,3.27146,3.69285,5.08612");
+          values("3.06867,3.07858,3.10263,3.15627,3.29222,3.71361,5.10688");
 	}
 	fall_transition(template_1) {
           index_1("0.00050,  0.00166,  0.00551,  0.01830,  0.06076,  0.20175,  0.66987");
@@ -696,19 +696,19 @@ library (DFFRAM) {
         timing_type : rising_edge;
 	cell_rise(template_1) {
           index_1("0.00050,  0.00166,  0.00551,  0.01830,  0.06076,  0.20175,  0.66987");
-          values("3.08174,3.09197,3.11874,3.19102,3.41647,4.15668,6.62226");
+          values("3.10523,3.11546,3.14222,3.21450,3.43996,4.18022,6.64544");
 	}
 	rise_transition(template_1) {
           index_1("0.00050,  0.00166,  0.00551,  0.01830,  0.06076,  0.20175,  0.66987");
-          values("0.03066,0.03946,0.06674,0.15761,0.47294,1.52762,5.00185");
+          values("0.03068,0.03947,0.06675,0.15762,0.47294,1.52763,5.00190");
 	}
 	cell_fall(template_1) {
           index_1("0.00050,  0.00166,  0.00551,  0.01830,  0.06076,  0.20175,  0.66987");
-          values("3.15563,3.16554,3.18959,3.24324,3.37919,3.80059,5.19389");
+          values("3.17851,3.18842,3.21247,3.26612,3.40207,3.82348,5.21680");
 	}
 	fall_transition(template_1) {
           index_1("0.00050,  0.00166,  0.00551,  0.01830,  0.06076,  0.20175,  0.66987");
-          values("0.03262,0.03940,0.05710,0.10708,0.27045,0.84135,2.74498");
+          values("0.03263,0.03940,0.05710,0.10708,0.27045,0.84135,2.74501");
 	}
       }
     }
@@ -720,15 +720,15 @@ library (DFFRAM) {
         timing_type : rising_edge;
 	cell_rise(template_1) {
           index_1("0.00050,  0.00166,  0.00551,  0.01830,  0.06076,  0.20175,  0.66987");
-          values("3.07352,3.08377,3.11054,3.18282,3.40825,4.14835,6.61485");
+          values("3.09389,3.10414,3.13091,3.20319,3.42862,4.16872,6.63520");
 	}
 	rise_transition(template_1) {
           index_1("0.00050,  0.00166,  0.00551,  0.01830,  0.06076,  0.20175,  0.66987");
-          values("0.03064,0.03943,0.06673,0.15761,0.47292,1.52759,5.00173");
+          values("0.03064,0.03943,0.06673,0.15761,0.47292,1.52760,5.00173");
 	}
 	cell_fall(template_1) {
           index_1("0.00050,  0.00166,  0.00551,  0.01830,  0.06076,  0.20175,  0.66987");
-          values("3.14882,3.15873,3.18278,3.23641,3.37236,3.79375,5.18698");
+          values("3.16915,3.17906,3.20311,3.25674,3.39269,3.81408,5.20732");
 	}
 	fall_transition(template_1) {
           index_1("0.00050,  0.00166,  0.00551,  0.01830,  0.06076,  0.20175,  0.66987");
@@ -744,7 +744,7 @@ library (DFFRAM) {
         timing_type : rising_edge;
 	cell_rise(template_1) {
           index_1("0.00050,  0.00166,  0.00551,  0.01830,  0.06076,  0.20175,  0.66987");
-          values("3.10932,3.11954,3.14631,3.21858,3.44406,4.18440,6.64889");
+          values("3.13481,3.14503,3.17180,3.24407,3.46956,4.20990,6.67437");
 	}
 	rise_transition(template_1) {
           index_1("0.00050,  0.00166,  0.00551,  0.01830,  0.06076,  0.20175,  0.66987");
@@ -752,7 +752,7 @@ library (DFFRAM) {
 	}
 	cell_fall(template_1) {
           index_1("0.00050,  0.00166,  0.00551,  0.01830,  0.06076,  0.20175,  0.66987");
-          values("3.18147,3.19138,3.21543,3.26908,3.40503,3.82646,5.21983");
+          values("3.20687,3.21678,3.24083,3.29448,3.43043,3.85186,5.24523");
 	}
 	fall_transition(template_1) {
           index_1("0.00050,  0.00166,  0.00551,  0.01830,  0.06076,  0.20175,  0.66987");
@@ -768,15 +768,15 @@ library (DFFRAM) {
         timing_type : rising_edge;
 	cell_rise(template_1) {
           index_1("0.00050,  0.00166,  0.00551,  0.01830,  0.06076,  0.20175,  0.66987");
-          values("3.11103,3.12124,3.14801,3.22029,3.44578,4.18617,6.65022");
+          values("3.13550,3.14572,3.17248,3.24476,3.47025,4.21064,6.67472");
 	}
 	rise_transition(template_1) {
           index_1("0.00050,  0.00166,  0.00551,  0.01830,  0.06076,  0.20175,  0.66987");
-          values("0.03071,0.03952,0.06677,0.15762,0.47296,1.52767,5.00206");
+          values("0.03071,0.03951,0.06677,0.15762,0.47296,1.52767,5.00206");
 	}
 	cell_fall(template_1) {
           index_1("0.00050,  0.00166,  0.00551,  0.01830,  0.06076,  0.20175,  0.66987");
-          values("3.18145,3.19136,3.21540,3.26905,3.40501,3.82643,5.21979");
+          values("3.20591,3.21582,3.23987,3.29352,3.42947,3.85089,5.24424");
 	}
 	fall_transition(template_1) {
           index_1("0.00050,  0.00166,  0.00551,  0.01830,  0.06076,  0.20175,  0.66987");
@@ -792,7 +792,7 @@ library (DFFRAM) {
         timing_type : rising_edge;
 	cell_rise(template_1) {
           index_1("0.00050,  0.00166,  0.00551,  0.01830,  0.06076,  0.20175,  0.66987");
-          values("3.07255,3.08280,3.10957,3.18185,3.40727,4.14735,6.61402");
+          values("3.09279,3.10304,3.12981,3.20209,3.42752,4.16759,6.63426");
 	}
 	rise_transition(template_1) {
           index_1("0.00050,  0.00166,  0.00551,  0.01830,  0.06076,  0.20175,  0.66987");
@@ -800,7 +800,7 @@ library (DFFRAM) {
 	}
 	cell_fall(template_1) {
           index_1("0.00050,  0.00166,  0.00551,  0.01830,  0.06076,  0.20175,  0.66987");
-          values("3.14838,3.15828,3.18234,3.23597,3.37192,3.79330,5.18653");
+          values("3.16861,3.17851,3.20257,3.25620,3.39215,3.81353,5.20675");
 	}
 	fall_transition(template_1) {
           index_1("0.00050,  0.00166,  0.00551,  0.01830,  0.06076,  0.20175,  0.66987");
@@ -815,25 +815,25 @@ library (DFFRAM) {
       capacitance : 0.0000;
     pin("pwdata[15]") {
       direction : input;
-      capacitance : 0.0042;
+      capacitance : 0.0041;
       timing() {
         related_pin : "pclk";
         timing_type : hold_falling;
 	rise_constraint(scalar) {
-          values("0.35488");
+          values("0.34551");
 	}
 	fall_constraint(scalar) {
-          values("0.02200");
+          values("0.01536");
 	}
       }
       timing() {
         related_pin : "pclk";
         timing_type : setup_falling;
 	rise_constraint(scalar) {
-          values("1.77854");
+          values("1.77591");
 	}
 	fall_constraint(scalar) {
-          values("1.78292");
+          values("1.77572");
 	}
       }
     }
@@ -844,20 +844,20 @@ library (DFFRAM) {
         related_pin : "pclk";
         timing_type : hold_falling;
 	rise_constraint(scalar) {
-          values("0.16831");
+          values("0.18999");
 	}
 	fall_constraint(scalar) {
-          values("-0.13868");
+          values("-0.12109");
 	}
       }
       timing() {
         related_pin : "pclk";
         timing_type : setup_falling;
 	rise_constraint(scalar) {
-          values("2.25125");
+          values("2.24209");
 	}
 	fall_constraint(scalar) {
-          values("2.36421");
+          values("2.35513");
 	}
       }
     }
@@ -868,20 +868,20 @@ library (DFFRAM) {
         related_pin : "pclk";
         timing_type : hold_falling;
 	rise_constraint(scalar) {
-          values("0.07632");
+          values("0.12530");
 	}
 	fall_constraint(scalar) {
-          values("-0.11793");
+          values("-0.08341");
 	}
       }
       timing() {
         related_pin : "pclk";
         timing_type : setup_falling;
 	rise_constraint(scalar) {
-          values("1.20916");
+          values("1.19347");
 	}
 	fall_constraint(scalar) {
-          values("1.32206");
+          values("1.31095");
 	}
       }
     }
@@ -892,20 +892,20 @@ library (DFFRAM) {
         related_pin : "pclk";
         timing_type : hold_falling;
 	rise_constraint(scalar) {
-          values("0.35050");
+          values("0.35177");
 	}
 	fall_constraint(scalar) {
-          values("0.07900");
+          values("0.08089");
 	}
       }
       timing() {
         related_pin : "pclk";
         timing_type : setup_falling;
 	rise_constraint(scalar) {
-          values("1.56452");
+          values("1.56971");
 	}
 	fall_constraint(scalar) {
-          values("1.71923");
+          values("1.72139");
 	}
       }
     }
@@ -916,20 +916,20 @@ library (DFFRAM) {
         related_pin : "pclk";
         timing_type : hold_falling;
 	rise_constraint(scalar) {
-          values("0.32096");
+          values("0.35531");
 	}
 	fall_constraint(scalar) {
-          values("0.11535");
+          values("0.14752");
 	}
       }
       timing() {
         related_pin : "pclk";
         timing_type : setup_falling;
 	rise_constraint(scalar) {
-          values("1.07226");
+          values("1.06843");
 	}
 	fall_constraint(scalar) {
-          values("1.63670");
+          values("1.66536");
 	}
       }
     }
@@ -940,20 +940,20 @@ library (DFFRAM) {
         related_pin : "pclk";
         timing_type : hold_falling;
 	rise_constraint(scalar) {
-          values("0.35284");
+          values("0.36885");
 	}
 	fall_constraint(scalar) {
-          values("0.07268");
+          values("0.08670");
 	}
       }
       timing() {
         related_pin : "pclk";
         timing_type : setup_falling;
 	rise_constraint(scalar) {
-          values("1.35400");
+          values("1.36367");
 	}
 	fall_constraint(scalar) {
-          values("1.45806");
+          values("1.46171");
 	}
       }
     }
@@ -964,20 +964,20 @@ library (DFFRAM) {
         related_pin : "pclk";
         timing_type : hold_falling;
 	rise_constraint(scalar) {
-          values("0.31999");
+          values("0.34807");
 	}
 	fall_constraint(scalar) {
-          values("0.11452");
+          values("0.13531");
 	}
       }
       timing() {
         related_pin : "pclk";
         timing_type : setup_falling;
 	rise_constraint(scalar) {
-          values("1.58580");
+          values("1.56753");
 	}
 	fall_constraint(scalar) {
-          values("1.57150");
+          values("1.56091");
 	}
       }
     }
@@ -988,68 +988,68 @@ library (DFFRAM) {
         related_pin : "pclk";
         timing_type : hold_falling;
 	rise_constraint(scalar) {
-          values("0.80291");
+          values("0.78242");
 	}
 	fall_constraint(scalar) {
-          values("0.48185");
+          values("0.46990");
 	}
       }
       timing() {
         related_pin : "pclk";
         timing_type : setup_falling;
 	rise_constraint(scalar) {
-          values("0.97623");
+          values("0.96682");
 	}
 	fall_constraint(scalar) {
-          values("1.22555");
+          values("1.21402");
 	}
       }
     }
     pin("pwdata[7]") {
-      direction : input;
-      capacitance : 0.0051;
-      timing() {
-        related_pin : "pclk";
-        timing_type : hold_falling;
-	rise_constraint(scalar) {
-          values("0.21910");
-	}
-	fall_constraint(scalar) {
-          values("-0.05388");
-	}
-      }
-      timing() {
-        related_pin : "pclk";
-        timing_type : setup_falling;
-	rise_constraint(scalar) {
-          values("1.74699");
-	}
-	fall_constraint(scalar) {
-          values("1.75893");
-	}
-      }
-    }
-    pin("pwdata[6]") {
       direction : input;
       capacitance : 0.0050;
       timing() {
         related_pin : "pclk";
         timing_type : hold_falling;
 	rise_constraint(scalar) {
-          values("0.39408");
+          values("0.21302");
 	}
 	fall_constraint(scalar) {
-          values("0.16281");
+          values("-0.05574");
 	}
       }
       timing() {
         related_pin : "pclk";
         timing_type : setup_falling;
 	rise_constraint(scalar) {
-          values("1.78874");
+          values("1.75623");
 	}
 	fall_constraint(scalar) {
-          values("1.89814");
+          values("1.75518");
+	}
+      }
+    }
+    pin("pwdata[6]") {
+      direction : input;
+      capacitance : 0.0049;
+      timing() {
+        related_pin : "pclk";
+        timing_type : hold_falling;
+	rise_constraint(scalar) {
+          values("0.38305");
+	}
+	fall_constraint(scalar) {
+          values("0.15872");
+	}
+      }
+      timing() {
+        related_pin : "pclk";
+        timing_type : setup_falling;
+	rise_constraint(scalar) {
+          values("1.80250");
+	}
+	fall_constraint(scalar) {
+          values("1.90571");
 	}
       }
     }
@@ -1060,20 +1060,20 @@ library (DFFRAM) {
         related_pin : "pclk";
         timing_type : hold_falling;
 	rise_constraint(scalar) {
-          values("0.49744");
+          values("0.49980");
 	}
 	fall_constraint(scalar) {
-          values("0.21072");
+          values("0.21816");
 	}
       }
       timing() {
         related_pin : "pclk";
         timing_type : setup_falling;
 	rise_constraint(scalar) {
-          values("1.22521");
+          values("1.20834");
 	}
 	fall_constraint(scalar) {
-          values("1.42127");
+          values("1.40131");
 	}
       }
     }
@@ -1084,20 +1084,20 @@ library (DFFRAM) {
         related_pin : "pclk";
         timing_type : hold_falling;
 	rise_constraint(scalar) {
-          values("0.73933");
+          values("0.75215");
 	}
 	fall_constraint(scalar) {
-          values("0.42422");
+          values("0.43755");
 	}
       }
       timing() {
         related_pin : "pclk";
         timing_type : setup_falling;
 	rise_constraint(scalar) {
-          values("1.63486");
+          values("1.60972");
 	}
 	fall_constraint(scalar) {
-          values("1.72317");
+          values("1.69191");
 	}
       }
     }
@@ -1108,20 +1108,20 @@ library (DFFRAM) {
         related_pin : "pclk";
         timing_type : hold_falling;
 	rise_constraint(scalar) {
-          values("0.74602");
+          values("0.77457");
 	}
 	fall_constraint(scalar) {
-          values("0.37661");
+          values("0.40092");
 	}
       }
       timing() {
         related_pin : "pclk";
         timing_type : setup_falling;
 	rise_constraint(scalar) {
-          values("0.95218");
+          values("0.86470");
 	}
 	fall_constraint(scalar) {
-          values("1.19182");
+          values("1.12414");
 	}
       }
     }
@@ -1132,20 +1132,20 @@ library (DFFRAM) {
         related_pin : "pclk";
         timing_type : hold_falling;
 	rise_constraint(scalar) {
-          values("0.25953");
+          values("0.25582");
 	}
 	fall_constraint(scalar) {
-          values("-0.01044");
+          values("-0.01045");
 	}
       }
       timing() {
         related_pin : "pclk";
         timing_type : setup_falling;
 	rise_constraint(scalar) {
-          values("1.26605");
+          values("1.27453");
 	}
 	fall_constraint(scalar) {
-          values("1.38380");
+          values("1.38771");
 	}
       }
     }
@@ -1156,20 +1156,20 @@ library (DFFRAM) {
         related_pin : "pclk";
         timing_type : hold_falling;
 	rise_constraint(scalar) {
-          values("0.19580");
+          values("0.19789");
 	}
 	fall_constraint(scalar) {
-          values("-0.05910");
+          values("-0.05214");
 	}
       }
       timing() {
         related_pin : "pclk";
         timing_type : setup_falling;
 	rise_constraint(scalar) {
-          values("1.23707");
+          values("1.22180");
 	}
 	fall_constraint(scalar) {
-          values("1.43082");
+          values("1.41119");
 	}
       }
     }
@@ -1180,20 +1180,20 @@ library (DFFRAM) {
         related_pin : "pclk";
         timing_type : hold_falling;
 	rise_constraint(scalar) {
-          values("0.39486");
+          values("0.38179");
 	}
 	fall_constraint(scalar) {
-          values("0.10884");
+          values("0.09810");
 	}
       }
       timing() {
         related_pin : "pclk";
         timing_type : setup_falling;
 	rise_constraint(scalar) {
-          values("1.21822");
+          values("1.22570");
 	}
 	fall_constraint(scalar) {
-          values("1.41105");
+          values("1.41542");
 	}
       }
     }

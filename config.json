@@ -17,7 +17,8 @@
     "RUN_POST_GRT_DESIGN_REPAIR": true,
     "RUN_MAGIC_DRC": false,
     "//RUN_KLAYOUT_DRC": false,
-    "DIE_AREA": [0, 0, 650, 1150],
+    "//FP_CORE_UTIL": 80,
+    "DIE_AREA": [0, 0, 650, 1200],
     "MACROS": {
         "DFFRAM": {
             "instances": {
@@ -38,14 +39,14 @@
                 "ram_i02": {
                     "location": [
                         50,
-                        600
+                        650
                     ],
                     "orientation": "N"
                 },
                 "ram_i03": {
                     "location": [
                         350,
-                        600
+                        650
                     ],
                     "orientation": "N"
                 }
