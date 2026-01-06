@@ -18,7 +18,7 @@
     "RUN_MAGIC_DRC": false,
     "//RUN_KLAYOUT_DRC": false,
     "//FP_CORE_UTIL": 80,
-    "DIE_AREA": [0, 0, 650, 1200],
+    "DIE_AREA": [0, 0, 1300, 650],
     "MACROS": {
         "DFFRAM": {
             "instances": {
@@ -38,15 +38,43 @@
                 },
                 "ram_i02": {
                     "location": [
-                        50,
-                        650
+                        700,
+                        50
                     ],
                     "orientation": "N"
                 },
                 "ram_i03": {
                     "location": [
+                        1000,
+                        50
+                    ],
+                    "orientation": "N"
+                },
+                "ram_i04": {
+                    "location": [
+                        50,
+                        350
+                    ],
+                    "orientation": "N"
+                },
+                "ram_i05": {
+                    "location": [
                         350,
-                        650
+                        350
+                    ],
+                    "orientation": "N"
+                },
+                "ram_i06": {
+                    "location": [
+                        700,
+                        350
+                    ],
+                    "orientation": "N"
+                },
+                "ram_i07": {
+                    "location": [
+                        1000,
+                        350
                     ],
                     "orientation": "N"
                 }

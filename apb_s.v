@@ -24,13 +24,14 @@ module apb_s #(
 	input signed [DW-1:0] pwdata;
 	output signed [DW-1:0] prdata;
 	wire signed [DW-1:0] rdata0, rdata1, rdata2, rdata3;
+	wire signed [DW-1:0] rdata4, rdata5, rdata6, rdata7;
 	reg signed [DW-1:0] rdatao;
 	
 	enum bit[3:0] {IDLE,ADDR,WAIT,DATA} state, nx_state;
 	//reg [DW-1:0] prdata2, rdata3
 
 	reg [3:0] ready;
-	wire cs0, cs1, cs2, cs3;
+	wire [7:0] cs;
 
 	/*
 	sky130_sram_16byte_1r1w_wrapper 
@@ -60,10 +61,14 @@ module apb_s #(
 	);*/
 
 	assign pready = (W>0 && !pwrite)? ready[W-1]:1'b1;
-	assign cs0 = ((state == ADDR)&&(paddr[7:6]==0))? 1 : 0;
-	assign cs1 = ((state == ADDR)&&(paddr[7:6]==1))? 1 : 0;
-	assign cs2 = ((state == ADDR)&&(paddr[7:6]==2))? 1 : 0;
-	assign cs3 = ((state == ADDR)&&(paddr[7:6]==3))? 1 : 0;
+	assign cs[0] = ((state == ADDR)&&(paddr[7:5]==0))? 1 : 0;
+	assign cs[1] = ((state == ADDR)&&(paddr[7:5]==1))? 1 : 0;
+	assign cs[2] = ((state == ADDR)&&(paddr[7:5]==2))? 1 : 0;
+	assign cs[3] = ((state == ADDR)&&(paddr[7:5]==3))? 1 : 0;
+	assign cs[4] = ((state == ADDR)&&(paddr[7:5]==4))? 1 : 0;
+	assign cs[5] = ((state == ADDR)&&(paddr[7:5]==5))? 1 : 0;
+	assign cs[6] = ((state == ADDR)&&(paddr[7:5]==6))? 1 : 0;
+	assign cs[7] = ((state == ADDR)&&(paddr[7:5]==7))? 1 : 0;
 	
 	assign prdata = rdatao;
 
@@ -89,116 +94,117 @@ module apb_s #(
 	end
 
 `ifdef SIMULATION
-	DFFRAM #(.AW(`AW-2),.DW(`DW)) ram_i00 (
+	DFFRAM #(.AW(`AW-3),.DW(`DW)) ram_i00 (
 `else
 	DFFRAM ram_i00 (
 `endif
 		.pclk(pclk),
 		.prst(prst),
-		.cs(cs0),
+		.cs(cs[0]),
 		.pwrite(pwrite),
-		.paddr(paddr[5:0]),
+		.paddr(paddr[4:0]),
 		.pwdata(pwdata),
 		.prdata(rdata0)
 	);
 	
 `ifdef SIMULATION
-	DFFRAM #(.AW(`AW-2),.DW(`DW)) ram_i01 (
+	DFFRAM #(.AW(`AW-3),.DW(`DW)) ram_i01 (
 `else
 	DFFRAM ram_i01 (
 `endif
 		.pclk(pclk),
 		.prst(prst),
-		.cs(cs1),
+		.cs(cs[1]),
 		.pwrite(pwrite),
-		.paddr(paddr[5:0]),
+		.paddr(paddr[4:0]),
 		.pwdata(pwdata),
 		.prdata(rdata1)
 	);
 	
 `ifdef SIMULATION
-	DFFRAM #(.AW(`AW-2),.DW(`DW)) ram_i02 (
+	DFFRAM #(.AW(`AW-3),.DW(`DW)) ram_i02 (
 `else
 	DFFRAM ram_i02 (
 `endif
 		.pclk(pclk),
 		.prst(prst),
-		.cs(cs2),
+		.cs(cs[2]),
 		.pwrite(pwrite),
-		.paddr(paddr[5:0]),
+		.paddr(paddr[4:0]),
 		.pwdata(pwdata),
 		.prdata(rdata2)
 	);
 	
 `ifdef SIMULATION
-	DFFRAM #(.AW(`AW-2),.DW(`DW)) ram_i03 (
+	DFFRAM #(.AW(`AW-3),.DW(`DW)) ram_i03 (
 `else
 	DFFRAM ram_i03 (
 `endif
 		.pclk(pclk),
 		.prst(prst),
-		.cs(cs3),
+		.cs(cs[3]),
 		.pwrite(pwrite),
-		.paddr(paddr[5:0]),
+		.paddr(paddr[4:0]),
 		.pwdata(pwdata),
 		.prdata(rdata3)
 	);
 	
-//`ifdef SIMULATION
-//	DFFRAM #(.AW(`AW-1),.DW(`DW)) ram_i10 (
-//`else
-//	DFFRAM ram_i10 (
-//`endif
-//		.pclk(pclk),
-//		.prst(prst),
-//		.cs(cs1),
-//		.pwrite(pwrite),
-//		.paddr(paddr[6:0]),
-//		.pwdata(pwdata[3:0]),
-//		.prdata(rdata1[3:0])
-//	);
-//	
-//`ifdef SIMULATION
-//	DFFRAM #(.AW(`AW-1),.DW(`DW)) ram_i11 (
-//`else
-//	DFFRAM ram_i11 (
-//`endif
-//		.pclk(pclk),
-//		.prst(prst),
-//		.cs(cs1),
-//		.pwrite(pwrite),
-//		.paddr(paddr[6:0]),
-//		.pwdata(pwdata[7:4]),
-//		.prdata(rdata1[7:4])
-//	);
-//	
-//`ifdef SIMULATION
-//	DFFRAM #(.AW(`AW-1),.DW(`DW)) ram_i12 (
-//`else
-//	DFFRAM ram_i12 (
-//`endif
-//		.pclk(pclk),
-//		.prst(prst),
-//		.cs(cs1),
-//		.pwrite(pwrite),
-//		.paddr(paddr[6:0]),
-//		.pwdata(pwdata[11:8]),
-//		.prdata(rdata1[11:8])
-//	);
-//	
-//`ifdef SIMULATION
-//	DFFRAM #(.AW(`AW-1),.DW(`DW)) ram_i13 (
-//`else
-//	DFFRAM ram_i13 (
-//`endif
-//		.pclk(pclk),
-//		.prst(prst),
-//		.cs(cs1),
-//		.pwrite(pwrite),
-//		.paddr(paddr[6:0]),
-//		.pwdata(pwdata[15:12]),
-//		.prdata(rdata1[15:12])
-//	);
+`ifdef SIMULATION
+	DFFRAM #(.AW(`AW-3),.DW(`DW)) ram_i04 (
+`else
+	DFFRAM ram_i04 (
+`endif
+		.pclk(pclk),
+		.prst(prst),
+		.cs(cs[4]),
+		.pwrite(pwrite),
+		.paddr(paddr[4:0]),
+		.pwdata(pwdata),
+		.prdata(rdata4)
+	);
+	
+`ifdef SIMULATION
+	DFFRAM #(.AW(`AW-3),.DW(`DW)) ram_i05 (
+`else
+	DFFRAM ram_i05 (
+`endif
+		.pclk(pclk),
+		.prst(prst),
+		.cs(cs[5]),
+		.pwrite(pwrite),
+		.paddr(paddr[4:0]),
+		.pwdata(pwdata),
+		.prdata(rdata5)
+	);
+	
+`ifdef SIMULATION
+	DFFRAM #(.AW(`AW-3),.DW(`DW)) ram_i06 (
+`else
+	DFFRAM ram_i06 (
+`endif
+		.pclk(pclk),
+		.prst(prst),
+		.cs(cs[6]),
+		.pwrite(pwrite),
+		.paddr(paddr[4:0]),
+		.pwdata(pwdata),
+		.prdata(rdata6)
+	);
+	
+`ifdef SIMULATION
+	DFFRAM #(.AW(`AW-3),.DW(`DW)) ram_i07 (
+`else
+	DFFRAM ram_i07 (
+`endif
+		.pclk(pclk),
+		.prst(prst),
+		.cs(cs[7]),
+		.pwrite(pwrite),
+		.paddr(paddr[4:0]),
+		.pwdata(pwdata),
+		.prdata(rdata7)
+	);
+
 	
 	//always_comb 
 	always @*
@@ -231,11 +237,15 @@ module apb_s #(
 		if (prst)
 			rdatao <= 0;
 		else
-			case (paddr[7:6])
-				2'b00: rdatao <= rdata0;
-				2'b01: rdatao <= rdata1;
-				2'b10: rdatao <= rdata2;
-				2'b11: rdatao <= rdata3;
+			case (paddr[7:5])
+				3'b000: rdatao <= rdata0;
+				3'b001: rdatao <= rdata1;
+				3'b010: rdatao <= rdata2;
+				3'b011: rdatao <= rdata3;
+				3'b100: rdatao <= rdata4;
+				3'b101: rdatao <= rdata5;
+				3'b110: rdatao <= rdata6;
+				3'b111: rdatao <= rdata7;
 			endcase
 	end
 endmodule
