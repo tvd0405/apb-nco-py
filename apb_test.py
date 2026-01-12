@@ -73,7 +73,7 @@ class TestBfm(metaclass=utility_classes.Singleton):
         await RisingEdge(cocotb.top.pclk)
         while ( not cocotb.top.pready.value):
             await FallingEdge(cocotb.top.pclk)
-        await FallingEdge(cocotb.top.pclk)
+        await RisingEdge(cocotb.top.pclk)
         temp = cocotb.top.prdata.value
         self.rdata = temp.to_signed()
         
@@ -215,7 +215,7 @@ class TestScoreBoard(uvm_scoreboard):
         
 class TestEnv(uvm_env):
     def build_phase(self):
-        self.clk_drv = Clock(cocotb.top.pclk, 5, "ns")
+        self.clk_drv = Clock(cocotb.top.pclk, 10, "ns")
         self.clk_drv.start()
         self.driver = TestDriver.create("driver", self)
         self.seqr = uvm_sequencer("seqr", self)

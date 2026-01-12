@@ -19,7 +19,8 @@ ifeq ($(SIM), verilator)
     COMPILE_ARGS += --timing
 endif
 
-VERILOG_SOURCES += $(PWD)/DFFRAM.v
+#VERILOG_SOURCES += $(PWD)/DFFRAM.v
+VERILOG_SOURCES += $(PWD)/sky130_sram_256byte_1w1r_8x256_8/sky130_sram_256byte_1w1r_8x256_8.v
 VERILOG_SOURCES += $(PWD)/apb_s.v
 # use VHDL_SOURCES for VHDL files
 

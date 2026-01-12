@@ -1,6 +1,6 @@
 { 
     "DESIGN_NAME": "apb_s",
-    "VERILOG_FILES": ["dir::DFFRAM.v", "dir::apb_s.v"],
+    "VERILOG_FILES": ["dir::sky130_sram_256byte_1w1r_8x256_8/sky130_sram_256byte_1w1r_8x256_8.v", "dir::apb_s.v"],
     "CLOCK_PORT": "pclk",
     "CLOCK_PERIOD": 10,
     "VERILOG_DEFINES": ["AW=8", "DW=16", "WS=1"],
@@ -16,81 +16,39 @@
     "STA_CORNERS": ["max_ss_100C_1v60"],
     "RUN_POST_GRT_DESIGN_REPAIR": true,
     "RUN_MAGIC_DRC": false,
-    "//RUN_KLAYOUT_DRC": false,
+    "RUN_KLAYOUT_DRC": false,
     "//FP_CORE_UTIL": 80,
-    "DIE_AREA": [0, 0, 1300, 650],
+    "DIE_AREA": [0, 0, 830, 370],
     "MACROS": {
-        "DFFRAM": {
+        "sky130_sram_256byte_1w1r_8x256_8": {
             "instances": {
-                "ram_i00": {
+                "mem_i0": {
                     "location": [
                         50,
                         50
                     ],
                     "orientation": "N"
                 },
-                "ram_i01": {
+                "mem_i1": {
                     "location": [
-                        350,
+                        450,
                         50
-                    ],
-                    "orientation": "N"
-                },
-                "ram_i02": {
-                    "location": [
-                        700,
-                        50
-                    ],
-                    "orientation": "N"
-                },
-                "ram_i03": {
-                    "location": [
-                        1000,
-                        50
-                    ],
-                    "orientation": "N"
-                },
-                "ram_i04": {
-                    "location": [
-                        50,
-                        350
-                    ],
-                    "orientation": "N"
-                },
-                "ram_i05": {
-                    "location": [
-                        350,
-                        350
-                    ],
-                    "orientation": "N"
-                },
-                "ram_i06": {
-                    "location": [
-                        700,
-                        350
-                    ],
-                    "orientation": "N"
-                },
-                "ram_i07": {
-                    "location": [
-                        1000,
-                        350
                     ],
                     "orientation": "N"
                 }
             },
             "gds": [
-                "dir::DFFRAM/gds/DFFRAM.gds"
+                "dir::sky130_sram_256byte_1w1r_8x256_8/sky130_sram_256byte_1w1r_8x256_8.gds"
             ],
             "lef": [
-                "dir::DFFRAM/lef/DFFRAM.lef"
+                "dir::sky130_sram_256byte_1w1r_8x256_8/sky130_sram_256byte_1w1r_8x256_8.lef"
             ],
             "lib": {
-                "*": "dir::DFFRAM/lib/max_ss_100C_1v60/DFFRAM__max_ss_100C_1v60.lib"
+                "*": "dir::sky130_sram_256byte_1w1r_8x256_8/sky130_sram_256byte_1w1r_8x256_8_TT_1p8V_25C.lib"
             }
         }
     },
-    "//VDD_NETS": "vccd1",
-    "//GND_NETS": "vssd1",
-    "//PDN_MACRO_CONNECTIONS": ["ram_.* vccd1 vssd1 vccd1 vssd1"]
+    "VDD_NETS": "vccd1",
+    "GND_NETS": "vssd1",
+    "PDN_MACRO_CONNECTIONS": ["mem_.* vccd1 vssd1 vccd1 vssd1"]
 }
