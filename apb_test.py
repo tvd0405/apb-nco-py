@@ -9,7 +9,7 @@ import matplotlib.pyplot as plt
 
 os.environ['COCOTB_RESOLVE_X'] = 'zeros'
 
-class TestBfm(metaclass=utility_classes.Singleton):
+class TestBfm():
     def __init__(self, name):
         #self.samples = int(np.pow(2,int(os.environ.get('AWIDTH'))))
         self.Fs = int(np.pow(2,int(os.environ.get('AWIDTH'))))

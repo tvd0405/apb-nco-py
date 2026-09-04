@@ -1,23 +1,30 @@
 # defaults
-SIM ?= icarus
+#SIM ?= icarus
+SIM ?= verilator
 TOPLEVEL_LANG ?= verilog
 WAVES ?= 1
 export AWIDTH ?= 8
+#export AWIDTH ?= 16
 export DWIDTH ?= 16
 WAIT ?= 1
 export F1 ?= 20
 export F2 ?= 40
 export F3 ?= 60
-COMPILE_ARGS += -D DW=$(DWIDTH)
-COMPILE_ARGS += -D AW=$(AWIDTH)
-COMPILE_ARGS += -D WS=$(WAIT)
-COMPILE_ARGS += -D SIMULATION=1
-COMPILE_ARGS += -g2005-sv
 
 ifeq ($(SIM), verilator)
     # Enable processing of #delay statements
+    DEFINE ?= "+define+"
+    EXTRA_ARGS += --trace
     COMPILE_ARGS += --timing
+else
+    COMPILE_ARGS += -g2005-sv
+    DEFINE ?= "-D "
 endif
+
+COMPILE_ARGS += $(DEFINE)DW=$(DWIDTH)
+COMPILE_ARGS += $(DEFINE)AW=$(AWIDTH)
+COMPILE_ARGS += $(DEFINE)WS=$(WAIT)
+COMPILE_ARGS += $(DEFINE)SIMULATION=1
 
 VERILOG_SOURCES += $(PWD)/DFFRAM.v
 VERILOG_SOURCES += $(PWD)/apb_s.v

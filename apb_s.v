@@ -61,14 +61,14 @@ module apb_s #(
 	);*/
 
 	assign pready = (W>0 && !pwrite)? ready[W-1]:1'b1;
-	assign cs[0] = ((state == ADDR)&&(paddr[7:5]==0))? 1 : 0;
-	assign cs[1] = ((state == ADDR)&&(paddr[7:5]==1))? 1 : 0;
-	assign cs[2] = ((state == ADDR)&&(paddr[7:5]==2))? 1 : 0;
-	assign cs[3] = ((state == ADDR)&&(paddr[7:5]==3))? 1 : 0;
-	assign cs[4] = ((state == ADDR)&&(paddr[7:5]==4))? 1 : 0;
-	assign cs[5] = ((state == ADDR)&&(paddr[7:5]==5))? 1 : 0;
-	assign cs[6] = ((state == ADDR)&&(paddr[7:5]==6))? 1 : 0;
-	assign cs[7] = ((state == ADDR)&&(paddr[7:5]==7))? 1 : 0;
+	assign cs[0] = ((state == ADDR)&&(paddr[AW-1:AW-3]==0))? 1 : 0;
+	assign cs[1] = ((state == ADDR)&&(paddr[AW-1:AW-3]==1))? 1 : 0;
+	assign cs[2] = ((state == ADDR)&&(paddr[AW-1:AW-3]==2))? 1 : 0;
+	assign cs[3] = ((state == ADDR)&&(paddr[AW-1:AW-3]==3))? 1 : 0;
+	assign cs[4] = ((state == ADDR)&&(paddr[AW-1:AW-3]==4))? 1 : 0;
+	assign cs[5] = ((state == ADDR)&&(paddr[AW-1:AW-3]==5))? 1 : 0;
+	assign cs[6] = ((state == ADDR)&&(paddr[AW-1:AW-3]==6))? 1 : 0;
+	assign cs[7] = ((state == ADDR)&&(paddr[AW-1:AW-3]==7))? 1 : 0;
 	
 	assign prdata = rdatao;
 
@@ -102,7 +102,7 @@ module apb_s #(
 		.prst(prst),
 		.cs(cs[0]),
 		.pwrite(pwrite),
-		.paddr(paddr[4:0]),
+		.paddr(paddr[AW-4:0]),
 		.pwdata(pwdata),
 		.prdata(rdata0)
 	);
@@ -116,7 +116,7 @@ module apb_s #(
 		.prst(prst),
 		.cs(cs[1]),
 		.pwrite(pwrite),
-		.paddr(paddr[4:0]),
+		.paddr(paddr[AW-4:0]),
 		.pwdata(pwdata),
 		.prdata(rdata1)
 	);
@@ -130,7 +130,7 @@ module apb_s #(
 		.prst(prst),
 		.cs(cs[2]),
 		.pwrite(pwrite),
-		.paddr(paddr[4:0]),
+		.paddr(paddr[AW-4:0]),
 		.pwdata(pwdata),
 		.prdata(rdata2)
 	);
@@ -144,7 +144,7 @@ module apb_s #(
 		.prst(prst),
 		.cs(cs[3]),
 		.pwrite(pwrite),
-		.paddr(paddr[4:0]),
+		.paddr(paddr[AW-4:0]),
 		.pwdata(pwdata),
 		.prdata(rdata3)
 	);
@@ -158,7 +158,7 @@ module apb_s #(
 		.prst(prst),
 		.cs(cs[4]),
 		.pwrite(pwrite),
-		.paddr(paddr[4:0]),
+		.paddr(paddr[AW-4:0]),
 		.pwdata(pwdata),
 		.prdata(rdata4)
 	);
@@ -172,7 +172,7 @@ module apb_s #(
 		.prst(prst),
 		.cs(cs[5]),
 		.pwrite(pwrite),
-		.paddr(paddr[4:0]),
+		.paddr(paddr[AW-4:0]),
 		.pwdata(pwdata),
 		.prdata(rdata5)
 	);
@@ -186,7 +186,7 @@ module apb_s #(
 		.prst(prst),
 		.cs(cs[6]),
 		.pwrite(pwrite),
-		.paddr(paddr[4:0]),
+		.paddr(paddr[AW-4:0]),
 		.pwdata(pwdata),
 		.prdata(rdata6)
 	);
@@ -200,13 +200,14 @@ module apb_s #(
 		.prst(prst),
 		.cs(cs[7]),
 		.pwrite(pwrite),
-		.paddr(paddr[4:0]),
+		.paddr(paddr[AW-4:0]),
 		.pwdata(pwdata),
 		.prdata(rdata7)
 	);
 
 	
 	//always_comb 
+	/* verilator lint_off CASEINCOMPLETE */
 	always @*
 	begin
 		nx_state = IDLE;
@@ -237,7 +238,7 @@ module apb_s #(
 		if (prst)
 			rdatao <= 0;
 		else
-			case (paddr[7:5])
+			case (paddr[AW-1:AW-3])
 				3'b000: rdatao <= rdata0;
 				3'b001: rdatao <= rdata1;
 				3'b010: rdatao <= rdata2;
